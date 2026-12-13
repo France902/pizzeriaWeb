@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzeria bella Napoli - Menù</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="tm-container">
+
+        <header class="tm-header">
+            <span class="tm-logo" aria-hidden="true">&#9749;</span>
+            <h1 class="tm-site-title">Pizzeria bella Napoli</h1>
+        </header>
+
+        <nav class="tm-nav">
+            <a href="#" class="tm-tab-link active" data-tab="Pizze">Pizze</a>
+            <a href="#" class="tm-tab-link" data-tab="Dolci">Dolci</a>
+            <a href="#" class="tm-tab-link" data-tab="Bevande">Bevande</a>
+        </nav>
+
+        <!--  piatto del giorno: riga condivisa da tutti  -->
+        <p class="tm-special">Piatto del giorno: <strong>da definire</strong></p>
+
+        <main class="tm-menu">
+            <!--  elenco pizze  -->
+            <div id="Pizze" class="tm-tab-content active">
+                <div class="tm-list">
+
+                </div>
+            </div>
+            <!--  elenco dolci  -->
+            <div id="Dolci" class="tm-tab-content">
+                <div class="tm-list">
+
+                </div>
+            </div>
+            <!--  elenco bevande  -->
+            <div id="Bevande" class="tm-tab-content">
+                <div class="tm-list">
+
+                    <div class="tm-list-item">
+                        <img src="img/espresso.png" alt="Caffè espresso" class="tm-list-item-img">
+                        <div class="tm-black-bg tm-list-item-text">
+                            <h3 class="tm-list-item-name">Caff&egrave; Espresso <span class="tm-list-item-price">&euro;2.50</span></h3>
+                            <p class="tm-list-item-description">Miscela arabica di qualit&agrave; superiore.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!--  end Menu Page  -->
+        </main>
+
+        <footer class="tm-footer">
+            Progetto didattico TPSIT &middot; sviluppo collaborativo con GitHub
+        </footer>
+    </div>
+
+    <script>
+        // Cambia sezione del menù quando si clicca su una scheda
+        document.querySelectorAll('.tm-tab-link').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelectorAll('.tm-tab-link').forEach(function (l) { l.classList.remove('active'); });
+                document.querySelectorAll('.tm-tab-content').forEach(function (s) { s.classList.remove('active'); });
+                link.classList.add('active');
+                document.getElementById(link.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

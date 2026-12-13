@@ -1,0 +1,73 @@
+/* Pizzeria bella Napoli - stile del menù */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #fff;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #1f3b4d 0%, #2c5364 45%, #0f2027 100%) fixed;
+}
+
+.tm-container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+/* Intestazione */
+.tm-header {
+    display: flex; align-items: center; gap: 16px;
+    background: #fff; color: #2c7a5b;
+    padding: 20px 28px; border-radius: 4px; width: fit-content;
+}
+.tm-logo { font-size: 2.4rem; }
+.tm-site-title { font-style: italic; font-weight: 400; font-size: 2rem; }
+
+/* Schede */
+.tm-nav {
+    display: flex; gap: 8px; margin-top: 24px;
+    background: rgba(0, 0, 0, 0.55); padding: 10px; border-radius: 4px;
+}
+.tm-tab-link {
+    color: #fff; text-decoration: none; padding: 10px 28px;
+    border: 2px solid transparent; border-radius: 3px;
+}
+.tm-tab-link:hover { background: rgba(255, 255, 255, 0.08); }
+.tm-tab-link.active { border-color: #f2d22e; }
+
+/* Piatto del giorno */
+.tm-special {
+    margin-top: 16px; padding: 12px 18px;
+    background: rgba(242, 210, 46, 0.15); border-left: 4px solid #f2d22e;
+    border-radius: 3px;
+}
+
+/* Sezioni del menù: si vede solo quella attiva */
+.tm-menu { margin-top: 24px; }
+.tm-tab-content { display: none; }
+.tm-tab-content.active { display: block; }
+
+.tm-list { display: flex; flex-direction: column; gap: 18px; }
+
+/* Riga di menù (item) */
+.tm-list-item { display: flex; align-items: stretch; }
+.tm-list-item-img {
+    width: 150px; height: 150px; object-fit: cover; flex-shrink: 0;
+    border-radius: 3px 0 0 3px;
+}
+.tm-black-bg { background: rgba(0, 0, 0, 0.7); }
+.tm-list-item-text {
+    flex: 1; padding: 24px 28px;
+    border-radius: 0 3px 3px 0;
+}
+.tm-list-item-name {
+    display: flex; justify-content: space-between;
+    font-size: 1.3rem; font-weight: 600; margin-bottom: 14px;
+}
+.tm-list-item-price { color: #f2d22e; }
+.tm-list-item-description { color: #ddd; line-height: 1.5; }
+
+.tm-footer { margin-top: 40px; font-size: 0.85rem; color: #9bb; text-align: center; }
+
+@media (max-width: 600px) {
+    .tm-list-item { flex-direction: column; }
+    .tm-list-item-img { width: 100%; height: 200px; border-radius: 3px 3px 0 0; }
+    .tm-list-item-text { border-radius: 0 0 3px 3px; }
+}
